@@ -7,20 +7,14 @@ import {
   SiTypescript,
   SiRedux,
   SiExpress,
-  SiFastapi,
 } from "react-icons/si";
 
 // APP ICONS
-import FitnessCenterOutlinedIcon from "@mui/icons-material/FitnessCenterOutlined";
 import GraphicEqRoundedIcon from "@mui/icons-material/GraphicEqRounded";
 import LibraryMusicRoundedIcon from "@mui/icons-material/LibraryMusicRounded";
 import ColorizeRoundedIcon from "@mui/icons-material/ColorizeRounded";
 
 // PROJECT IMAGES
-import HeroSection from "@/assets/images/projects/workout-app/hero-section.svg";
-import RoutineBuilderImg from "@/assets/images/projects/workout-app/routine-builder.jpg";
-import WorkoutAnalyticsImg from "@/assets/images/projects/workout-app/workout-analytics.jpg";
-import M3InterfaceImg from "@/assets/images/projects/workout-app/m3-interface.jpg";
 import SoundKlipsImg from "@/assets/images/projects/soundklips/soundklips.png";
 import LyriksImg from "@/assets/images/projects/lyriks/lyriks-preview.jpg";
 import ColorPickerImg from "@/assets/images/projects/color-picker/color-picker-preview.jpg";
@@ -58,52 +52,31 @@ export interface ProjectData {
   gallery?: GalleryItem[];
 }
 
-export const projectData: ProjectData[] = [
+export const selectedProjects = [
   {
-    id: 1,
-    title: "liftx",
-    icon: FitnessCenterOutlinedIcon,
-    subtitle: "Strength Training & Fitness Application",
-    desc: "Single-page strength training and fitness application providing progressive overload tracking, customizable routine planning, and workout metric visualizations.",
+    title: "App Template",
     category: "Full-Stack",
-    status: "Live",
-    featured: true,
-    highlights: [
-      "Dynamic routine builder with set, rep, cadence, and volume tracking",
-      "Interactive data visualizations for muscle split frequency and progression",
-      "Responsive M3 interface with real-time state synchronization",
-    ],
-    techStack: [
-      { name: "React", icon: FaReact },
-      { name: "TypeScript", icon: SiTypescript },
-      { name: "FastAPI", icon: SiFastapi },
-      { name: "Node.js", icon: FaNodeJs },
-      { name: "MongoDB", icon: SiMongodb },
-    ],
-    url: "http://liftx.tech",
-    githubUrl: "https://github.com/JaredMabus/workout-app",
-    designUrl:
-      "https://www.figma.com/file/gI9GyUSB9m8SmKCgO88ykB/workout-app?type=design&node-id=2919%3A2781&t=ELC1aTzAyshfiuQs-1",
-    docUrl: null,
-    img: HeroSection,
-    gallery: [
-      {
-        title: "Dynamic Routine Builder",
-        tag: "Routine Builder",
-        image: RoutineBuilderImg,
-      },
-      {
-        title: "Workout Data Visualizations",
-        tag: "Analytics & Split Frequency",
-        image: WorkoutAnalyticsImg,
-      },
-      {
-        title: "Responsive Material 3 UI",
-        tag: "Live Sync & Dashboard",
-        image: M3InterfaceImg,
-      },
-    ],
+    stack: "React · TypeScript · FastAPI · PostgreSQL",
+    description: "A reusable foundation for web apps. New projects start with sign-in, database migrations and a Docker development environment.",
+    detail: "The API separates request handling from business logic. Tests cover the backend with pytest and the frontend with Vitest.",
   },
+  {
+    title: "LiftX",
+    category: "Full-Stack",
+    stack: "React Native · Expo · FastAPI · PostgreSQL",
+    description: "A mobile weightlifting tracker for planning a weekly split, logging sets between lifts and reviewing progress.",
+    detail: "A weak gym signal shouldn’t interrupt a workout. LiftX saves each set on the phone and queues it for sync when the connection returns.",
+  },
+  {
+    title: "Skill Framework",
+    category: "Developer Tool",
+    stack: "Codex · Git · GitHub",
+    description: "A toolkit for sharing coding agent instructions and tests across repositories while keeping each project’s own rules.",
+    detail: "Teams can preview a new project before creating it. Existing projects choose which framework updates to review and adopt.",
+  },
+] as const;
+
+export const projectData: ProjectData[] = [
   {
     id: 2,
     title: "SoundKlips",
