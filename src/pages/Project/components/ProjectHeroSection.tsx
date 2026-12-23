@@ -70,8 +70,7 @@ export default function ProjectHeroSection({
             lineHeight: 1.6,
           }}
         >
-          A curated collection of full-stack web applications, interactive tools,
-          and developer utilities built with modern frontend and backend technologies.
+          Explore my web applications, mobile projects and developer tools.
         </Typography>
 
         {/* Category Filter Pills */}

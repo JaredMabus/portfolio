@@ -1,6 +1,7 @@
 type ResumeSectionTitleType =
   | "Summary"
   | "Technical Skills"
+  | "Selected Projects"
   | "Professional Experience"
   | "Education";
 
@@ -67,6 +68,10 @@ export const resumeData: ResumeDataType[] = [
         items: ["Power Bi", "Tableau", "Excel"],
       },
     ],
+  },
+  {
+    id: 5,
+    title: "Selected Projects",
   },
   {
     id: 3,

@@ -2,9 +2,8 @@ import React, { useState, useMemo, useEffect, useRef } from "react";
 import MainLayout from "@/components/layouts/MainLayout";
 import ProjectGrid from "./components/ProjectGrid";
 import ProjectHeroSection from "./components/ProjectHeroSection";
-import FeaturedProjectCard from "./components/FeaturedProjectCard";
-import { projectData, ProjectCategory } from "./data/projectData";
-import { Box } from "@mui/material";
+import { selectedProjects, projectData, ProjectCategory } from "./data/projectData";
+import { Box, Stack, Typography } from "@mui/material";
 import { useSpring, animated } from "@react-spring/web";
 import useDocumentTitle from "@/utils/useDocumentTitle";
 
@@ -29,23 +28,9 @@ export default function Project() {
     );
   }, [displayedCategory]);
 
-  const featuredProject = useMemo(() => {
-    const featured = projectData.find((project) => project.featured);
-    if (!featured) return undefined;
-    if (displayedCategory === "All" || featured.category === displayedCategory) {
-      return featured;
-    }
-    return undefined;
-  }, [displayedCategory]);
-
-  const secondaryProjects = useMemo(() => {
-    if (featuredProject) {
-      return filteredProjects.filter(
-        (project) => project.id !== featuredProject.id,
-      );
-    }
-    return filteredProjects;
-  }, [filteredProjects, featuredProject]);
+  const selected = selectedProjects.filter(
+    (project) => displayedCategory === "All" || project.category === displayedCategory,
+  );
 
   // Spring animation for smooth crossfade of the entire page content (Hero + Grid)
   const [contentSpring, api] = useSpring(() => ({
@@ -119,22 +104,46 @@ export default function Project() {
               width: "100%",
             }}
           >
-            {/* Featured Project Hero Card (if active for category) */}
-            {featuredProject && (
-              <Box sx={{ width: "100%" }}>
-                <FeaturedProjectCard data={featuredProject} />
-              </Box>
+            {selected.length > 0 && (
+              <Stack spacing={2.5}>
+                <Typography component="h2" variant="h5" fontWeight={700}>
+                  Selected Projects
+                </Typography>
+                <Box sx={{
+                  display: "grid",
+                  gridTemplateColumns: { xs: "1fr", md: `repeat(${selected.length}, minmax(0, 1fr))` },
+                  gap: 3,
+                }}>
+                  {selected.map((project) => (
+                    <Stack
+                      component="article"
+                      key={project.title}
+                      spacing={2}
+                      sx={{
+                        p: 3, border: 1, borderColor: "divider",
+                        borderRadius: 3, bgcolor: "background.paper",
+                      }}
+                    >
+                      <Typography variant="overline" color="primary">
+                        {project.category}
+                      </Typography>
+                      <Typography component="h3" variant="h5" fontWeight={700}>
+                        {project.title}
+                      </Typography>
+                      <Typography>{project.description}</Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {project.detail}
+                      </Typography>
+                      <Box sx={{ flexGrow: 1 }} />
+                      <Typography variant="body2" fontWeight={600}>
+                        {project.stack}
+                      </Typography>
+                    </Stack>
+                  ))}
+                </Box>
+              </Stack>
             )}
-
-            {/* Secondary Project Showcase Grid */}
-            {secondaryProjects.length > 0 && (
-              <Box sx={{ width: "100%" }}>
-                <ProjectGrid
-                  data={secondaryProjects}
-                  showHeading={Boolean(featuredProject)}
-                />
-              </Box>
-            )}
+            <ProjectGrid data={filteredProjects} showHeading={selected.length > 0} />
           </Box>
         </animated.div>
       </Box>

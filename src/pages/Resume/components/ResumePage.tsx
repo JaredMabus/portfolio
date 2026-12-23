@@ -7,6 +7,7 @@ import {
 import { Link } from "react-router-dom";
 import { useTheme } from "@mui/material/styles";
 
+import { selectedProjects } from "../../Project/data/projectData";
 import MainLayout from "@/components/layouts/MainLayout";
 import useDocumentTitle from "@/utils/useDocumentTitle";
 import {
@@ -182,6 +183,20 @@ export default function Resume() {
                 )}
                 {section.title === "Technical Skills" && (
                   <TechnicalSkills data={section} />
+                )}
+                {section.title === "Selected Projects" && (
+                  <Stack spacing={1.5}>
+                    {selectedProjects.map((project) => (
+                      <Box key={project.title}>
+                        <Typography variant="subtitle2" fontWeight={700}>
+                          {project.title} · {project.stack}
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary">
+                          {project.description} {project.detail}
+                        </Typography>
+                      </Box>
+                    ))}
+                  </Stack>
                 )}
                 {section.title === "Professional Experience" && (
                   <ProfessionalExperience data={section} />
